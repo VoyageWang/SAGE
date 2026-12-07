@@ -1,7 +1,7 @@
 # SAGE
 
 **Skill-routed Agentic Delegation for Tool-integrated Visual Reasoning**<br>
-Yuji Wang, Jilin Yu, Xiaoyu Wang, Tianrui Zhu, Jiajun Dong, Teng Hu, Yi Liu, Dianhai Yu and Yansong Tang<br>
+[Yuji Wang](https://voyagewang.github.io/), [Jilin Yu](https://github.com/576469377), Xiaoyu Wang, Tianrui Zhu, Jiajun Dong, Teng Hu, Yi Liu, Dianhai Yu and Yansong Tang<br>
 AAAI-27 Main Technical Track · [Paper on OpenReview](https://openreview.net/forum?id=ImpNFzIFC1) · [Models and data](#models-and-training-data) · [Quick start](#quick-start)
 
 SAGE lets a vision-language model delegate the parts of a question that require closer inspection. For each subtask, an orchestrator selects the instruction, visual context, tool and skill. A subagent executes the tool in its own context and returns compact evidence. The orchestrator can then answer the question or delegate another subtask.
