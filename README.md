@@ -1,12 +1,11 @@
-<h1 align="center"><a name="sage"></a>🧭 SAGE</h1>
+<h3 align="center"><a name="sage"></a>🧭&nbsp;SAGE · Skill-Routed Agentic Delegation for Tool-Integrated Visual Reasoning</h3>
+
+<p align="center">AAAI-27 Main Technical Track</p>
 
 <p align="center">
-  <strong>Skill-Routed Agentic Delegation for Tool-Integrated Visual Reasoning</strong><br>
-  AAAI-27 Main Technical Track
-</p>
-
-<p align="center">
-  <a href="https://voyagewang.github.io/">Yuji&nbsp;Wang</a><sup>*</sup>, <a href="https://github.com/576469377">Jilin&nbsp;Yu</a><sup>*</sup>, Xiaoyu&nbsp;Wang<sup>*</sup>, Tianrui&nbsp;Zhu, Jiajun&nbsp;Dong, Teng&nbsp;Hu, Yi&nbsp;Liu, Dianhai&nbsp;Yu and Yansong&nbsp;Tang<sup>†</sup><br>
+  <a href="https://voyagewang.github.io/">Yuji&nbsp;Wang</a><sup>*</sup>, <a href="https://github.com/576469377">Jilin&nbsp;Yu</a><sup>*</sup>, <a href="https://huggingface.co/Kira-wang">Xiaoyu&nbsp;Wang</a><sup>*</sup>,
+  <a href="https://xilluill.github.io/">Tianrui&nbsp;Zhu</a>, <a href="https://github.com/ChrisDong-THU">Jiajun&nbsp;Dong</a>, Teng&nbsp;Hu,
+  <a href="https://liuyi.ai/">Yi&nbsp;Liu</a>, <a href="https://orcid.org/0000-0002-0163-2603">Dianhai&nbsp;Yu</a> and <a href="https://andytang15.github.io/">Yansong&nbsp;Tang</a><sup>†</sup><br>
   <sup>*</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> Corresponding author
 </p>
 
@@ -24,13 +23,13 @@
   <a href="#citation">📝&nbsp;Citation</a>
 </p>
 
-SAGE answers visual questions by delegating inspection steps. An orchestrator chooses a skill, such as object counting or image rotation, and sends a subagent the instruction and relevant images. The subagent runs Python in its own context and returns a short report with an optional evidence image. The orchestrator uses that evidence to answer or choose its next subtask.
+SAGE answers visual questions by routing subtasks to a tool-using subagent. For each inspection, the orchestrator selects a skill, such as counting objects or reading a cropped region, and sends the relevant images. The subagent runs Python in its own context and returns a finding with an optional evidence image. The orchestrator uses that evidence to answer the question or plan its next inspection.
 
 [![Figure 3. Visual skills are learned from trajectories, routed to subagents at inference time and used to collect training data for the orchestrator.](assets/sage-pipeline.png)](assets/sage-pipeline.png)
 
-*Figure 3 from the paper. The left panel follows a skill from induction through refinement. The upper right shows one delegation. The lower right shows how successful trajectories become supervised training examples.*
+*Figure 3. SAGE learns visual skills from agent trajectories (left), routes a skill with each delegation (upper right), and selects successful trajectories to train the orchestrator (lower right).*
 
-## Models and training data
+## <a name="models-and-training-data"></a>📦 Models and training data
 
 | Download | Contents | Terms |
 | --- | --- | --- |
@@ -49,7 +48,7 @@ hf download yujl24/SAGE-9B-LoRA --local-dir checkpoints/sage-9b
 hf download yujl24/SAGE-SFT-8K --repo-type dataset --local-dir data/sage-sft-8k
 ```
 
-To read one source, load its `train` split. The example caches the 1,631 CodeVision-SFT trajectories. The other configurations are `codevision-rl` and `visualprobe-train`.
+Read the first example from CodeVision-SFT. Hugging Face Datasets caches this split on first use. The other configurations are `codevision-rl` and `visualprobe-train`.
 
 ```python
 from datasets import load_dataset
@@ -60,11 +59,11 @@ print(example["messages"][1]["content"])
 print(example["images"][0].size)
 ```
 
-Each trajectory includes the ordered conversation and images, its upstream sample ID and its position in the training manifest. The `contact_redacted` field marks four OCR trajectories with edited contact details. [Dataset fields and source index](https://huggingface.co/datasets/yujl24/SAGE-SFT-8K)
+Each trajectory includes the conversation, its images in turn order, the upstream sample ID and its position in the training manifest. [Dataset fields and source index](https://huggingface.co/datasets/yujl24/SAGE-SFT-8K)
 
 </details>
 
-## Quick start
+## <a name="quick-start"></a>🚀 Quick start
 
 On Linux with Python 3.10 or later, install the project and run the local workflow tests.
 
@@ -75,7 +74,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-The bundled question asks for the color of a square. The tests use fixed model replies and a live Jupyter kernel to inspect its pixels and check the answer, `blue`. [Example input](examples/questions.jsonl)
+The bundled example asks for the color of a square. The tests use fixed model replies and a live Jupyter kernel to read its center pixel and check the answer, `blue`. [Example input](examples/questions.jsonl)
 
 <details>
 <summary><strong>Run the blue-square example with served models</strong></summary>
@@ -91,15 +90,15 @@ REASONING_API_KEY=dummy python -m sage b2 --profile aaai27 \
   --num-workers 1 --output-dir runs/blue-square
 ```
 
-For authenticated services, set `REASONING_API_KEY` and `VERIFIER_API_KEY`. Run the Jupyter kernel in a dedicated environment with the OS permissions appropriate for model-generated Python.
+For authenticated services, set `REASONING_API_KEY` and `VERIFIER_API_KEY`. Run the CLI in a dedicated environment for the subagent’s Python code.
 
 Open `runs/blue-square/square/final_result.json` for the answer and verifier score. The same directory holds `orchestrator_history.json` and the `subtask_*/` traces. The run-level `config.json` records the settings. Use `--skip-completed` to resume the same configuration.
 
 </details>
 
-## Paper results
+## <a name="paper-results"></a>📊 Paper results
 
-Tables 1 and 2 report SAGE accuracy across ten benchmark settings. Each column pairs a trained orchestrator with a frozen subagent (orchestrator size / subagent size). Scores are percentages averaged over eight independent runs (AVG@8).
+Tables 1 and 2 report mean accuracy (%) over eight independent runs (AVG@8). Each column names the trained orchestrator first and the frozen subagent second.
 
 | Benchmark | 4B / 9B | 4B / 27B | 9B / 9B | 9B / 27B |
 | --- | ---: | ---: | ---: | ---: |
@@ -114,15 +113,15 @@ Tables 1 and 2 report SAGE accuracy across ten benchmark settings. Each column p
 | ChartQAPro | 59.8 | 62.2 | 60.7 | 63.3 |
 | TIR-Bench | 33.9 | 39.5 | 35.3 | 39.9 |
 
-## How delegation works
+## <a name="how-delegation-works"></a>🖼️ How delegation works
 
-In Figure 1, the question asks about lettering on the blue side of a boat. The orchestrator sends a crop-and-read instruction. The subagent enlarges the lettering and reports that it is red.
+Figure 1 asks what color the lettering is on the blue side of a boat. The orchestrator delegates a crop-and-read task. The subagent enlarges the lettering and returns the answer, **red**, with the crop that supports it.
 
 <p align="center"><a href="assets/delegation-example.png"><img width="640" src="assets/delegation-example.png" alt="Figure 1. A subagent crops and enlarges the side of a boat, then returns the text color and the crop to the orchestrator."></a></p>
 
-Follow a question from `Orchestrator.run` through the handoff to the subagent and back. The handoff carries the instruction, skill and relevant images. The subagent keeps its tool history and returns the evidence the orchestrator will see on the next turn. [Planning loop](sage/orchestration/controller.py) · [Handoff format](sage/orchestration/protocol.py) · [Subagent execution](sage/orchestration/subagent.py)
+`Orchestrator.run` sends the instruction, skill and images to the subagent. The subagent keeps its tool history in its own context and returns the evidence for the next planning turn. [Planning loop](sage/orchestration/controller.py) · [Handoff format](sage/orchestration/protocol.py) · [Subagent execution](sage/orchestration/subagent.py)
 
-## Evaluation and reproduction
+## <a name="evaluation-and-reproduction"></a>🧪 Evaluation and reproduction
 
 | Command | Configuration |
 | --- | --- |
@@ -149,7 +148,7 @@ Both profiles allow five orchestrator turns, five delegations and fifteen subage
 
 </details>
 
-## Training data and skill construction
+## <a name="training-data-and-skill-construction"></a>🧩 Training data and skill construction
 
 The library contains 10 skill cards and 13 executable components. A2 matches a card to the question. In B2, each subagent receives the card selected for its subtask and can import helpers from across the library. Pass `--skill-library PATH` to use your own library. [Skill cards and routing guide](sage/skills/META_SKILL.md) · [Skill selection](sage/library.py)
 
@@ -170,7 +169,7 @@ python -m sage skills build-meta --output /tmp/sage-meta.md
 
 </details>
 
-## Citation
+## <a name="citation"></a>📝 Citation
 
 ```bibtex
 @inproceedings{wang2027sage,
@@ -182,6 +181,6 @@ python -m sage skills build-meta --output /tmp/sage-meta.md
 }
 ```
 
-## License and attribution
+## <a name="license-and-attribution"></a>📄 License and attribution
 
 The SAGE authors license their code under MIT. The visual runtime incorporates code from XSkill and verl. [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
