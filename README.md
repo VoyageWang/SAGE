@@ -23,11 +23,9 @@
   <a href="#citation">📝&nbsp;Citation</a>
 </p>
 
-SAGE answers visual questions by routing subtasks to a tool-using subagent. For each inspection, the orchestrator selects a skill, such as counting objects or reading a cropped region, and sends the relevant images. The subagent runs Python in its own context and returns a finding with an optional evidence image. The orchestrator uses that evidence to answer the question or plan its next inspection.
+SAGE pairs a 4B or 9B orchestrator with a tool-using subagent for visual reasoning. The orchestrator can answer directly or delegate an inspection with the relevant images and a skill, such as reading small text. The subagent runs Python in its own context and returns evidence that the orchestrator can use to answer or plan its next inspection.
 
-[![Figure 3. Visual skills are learned from trajectories, routed to subagents at inference time and used to collect training data for the orchestrator.](assets/sage-pipeline.png)](assets/sage-pipeline.png)
-
-*Figure 3. SAGE learns visual skills from agent trajectories (left), routes a skill with each delegation (upper right), and selects successful trajectories to train the orchestrator (lower right).*
+[![SAGE learns visual skills from agent trajectories, routes them to subagents, and trains its orchestrator on selected teacher trajectories.](assets/sage-pipeline.png)](assets/sage-pipeline.png)
 
 ## <a name="models-and-training-data"></a>📦 Models and training data
 
@@ -37,7 +35,7 @@ SAGE answers visual questions by routing subtasks to a tool-using subagent. For 
 | [SAGE-9B](https://huggingface.co/yujl24/SAGE-9B) | Full BF16 orchestrator based on Qwen3.5-9B, with tokenizer and visual processor | Research use |
 | [SAGE-SFT-8K](https://huggingface.co/datasets/yujl24/SAGE-SFT-8K) | 8,121 training trajectories with 16,473 input and tool-generated images | [Terms by source](https://huggingface.co/datasets/yujl24/SAGE-SFT-8K/blob/main/LICENSE.md) |
 
-Load either checkpoint directly in Transformers or serve it as the orchestrator. The subagent uses a separate, frozen Qwen3.5 model. Each model repository also includes the original training weights in its `adapter/` directory for PEFT or adapter serving. [4B adapter files](https://huggingface.co/yujl24/SAGE-4B/tree/main/adapter) · [9B adapter files](https://huggingface.co/yujl24/SAGE-9B/tree/main/adapter)
+Both checkpoints load directly in Transformers. For delegated inference, pair either orchestrator with a frozen Qwen3.5 subagent. The LoRA weights are also available in `adapter/` for PEFT or SGLang. [4B adapter](https://huggingface.co/yujl24/SAGE-4B/tree/main/adapter) · [9B adapter](https://huggingface.co/yujl24/SAGE-9B/tree/main/adapter)
 
 <details>
 <summary><strong>Download the weights and inspect a training example</strong></summary>
@@ -48,7 +46,7 @@ hf download yujl24/SAGE-9B --local-dir checkpoints/sage-9b
 hf download yujl24/SAGE-SFT-8K --repo-type dataset --local-dir data/sage-sft-8k
 ```
 
-Read the first example from CodeVision-SFT. Hugging Face Datasets caches this split on first use. The other configurations are `codevision-rl` and `visualprobe-train`.
+Read a `codevision-sft` example, or choose `codevision-rl` or `visualprobe-train` to explore the other sources.
 
 ```python
 from datasets import load_dataset
@@ -74,7 +72,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-The bundled example asks for the color of a square. The tests use fixed model replies and a live Jupyter kernel to read its center pixel and check the answer, `blue`. [Example input](examples/questions.jsonl)
+The local test uses fixed model replies and a Jupyter kernel to read the center pixel of a blue square. [Example input](examples/questions.jsonl)
 
 <details>
 <summary><strong>Run the blue-square example with served models</strong></summary>
@@ -102,9 +100,9 @@ Open `runs/blue-square/square/final_result.json` for the answer and verifier sco
 
 </details>
 
-## <a name="paper-results"></a>📊 Paper results
+## <a name="paper-results"></a>📊 Benchmark results
 
-Tables 1 and 2 report mean accuracy (%) over eight independent runs (AVG@8). Each column names the trained orchestrator first and the frozen subagent second.
+Scores are mean accuracy (%) over eight independent runs (AVG@8). Column labels give the orchestrator size first and the frozen subagent size second.
 
 | Benchmark | 4B / 9B | 4B / 27B | 9B / 9B | 9B / 27B |
 | --- | ---: | ---: | ---: | ---: |
@@ -121,11 +119,11 @@ Tables 1 and 2 report mean accuracy (%) over eight independent runs (AVG@8). Eac
 
 ## <a name="how-delegation-works"></a>🖼️ How delegation works
 
-Figure 1 asks what color the lettering is on the blue side of a boat. The orchestrator delegates a crop-and-read task. The subagent enlarges the lettering and returns the answer, **red**, with the crop that supports it.
+**What color is the lettering on the blue side of the boat?** The orchestrator selects the `region_crop_read` skill. The subagent zooms in and sends back a crop showing the letters in **red**.
 
-<p align="center"><a href="assets/delegation-example.png"><img width="640" src="assets/delegation-example.png" alt="Figure 1. A subagent crops and enlarges the side of a boat, then returns the text color and the crop to the orchestrator."></a></p>
+<p align="center"><a href="assets/delegation-example.png"><img width="640" src="assets/delegation-example.png" alt="A harbor scene and two successively closer crops of the red lettering on the boat in the foreground."></a></p>
 
-`Orchestrator.run` sends the instruction, skill and images to the subagent. The subagent keeps its tool history in its own context and returns the evidence for the next planning turn. [Planning loop](sage/orchestration/controller.py) · [Handoff format](sage/orchestration/protocol.py) · [Subagent execution](sage/orchestration/subagent.py)
+[Orchestrator planning loop](sage/orchestration/controller.py) · [Delegation message format](sage/orchestration/protocol.py) · [Subagent execution](sage/orchestration/subagent.py)
 
 ## <a name="evaluation-and-reproduction"></a>🧪 Evaluation and reproduction
 
@@ -161,7 +159,7 @@ The library contains 10 skill cards and 13 executable components. A2 matches a c
 <details>
 <summary><strong>Orchestrator training settings and skill refinement commands</strong></summary>
 
-The paper trained the orchestrators for three epochs with LoRA rank 64, alpha 128, an effective batch size of 32, 24K-token sequences, a learning rate of `1e-4`, cosine decay and 5% warmup. The subagent weights were frozen. [Training trajectories](https://huggingface.co/datasets/yujl24/SAGE-SFT-8K)
+We fine-tuned the orchestrators for three epochs with LoRA (rank 64, alpha 128) and kept the subagent weights frozen. Training used an effective batch size of 32, a maximum sequence length of 24K tokens, and a learning rate of `1e-4` with cosine decay and 5% warmup. [Training trajectories](https://huggingface.co/datasets/yujl24/SAGE-SFT-8K)
 
 The `skills` CLI supports open-vocabulary discovery (`train-skills-free`), refinement from execution traces (`refine-from-rollouts`) and step-level training (`train-stage-b-steps`). Install the `training` extra to read Parquet inputs.
 
