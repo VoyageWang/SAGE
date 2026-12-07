@@ -1,16 +1,17 @@
 <h1 align="center">SAGE</h1>
 
 <p align="center">
-  <strong>Skill-routed Agentic Delegation for Tool-integrated Visual Reasoning</strong><br>
+  <strong>Skill-Routed Agentic Delegation for Tool-Integrated Visual Reasoning</strong><br>
   AAAI-27 Main Technical Track
 </p>
 
 <p align="center">
-  <a href="https://voyagewang.github.io/">Yuji&nbsp;Wang</a>, <a href="https://github.com/576469377">Jilin&nbsp;Yu</a>, Xiaoyu&nbsp;Wang, Tianrui&nbsp;Zhu, Jiajun&nbsp;Dong, Teng&nbsp;Hu, Yi&nbsp;Liu, Dianhai&nbsp;Yu and Yansong&nbsp;Tang
+  <a href="https://voyagewang.github.io/">Yuji&nbsp;Wang</a><sup>*</sup>, <a href="https://github.com/576469377">Jilin&nbsp;Yu</a><sup>*</sup>, Xiaoyu&nbsp;Wang<sup>*</sup>, Tianrui&nbsp;Zhu, Jiajun&nbsp;Dong, Teng&nbsp;Hu, Yi&nbsp;Liu, Dianhai&nbsp;Yu and Yansong&nbsp;Tang<sup>†</sup><br>
+  <sup>*</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> Corresponding author
 </p>
 
 <p align="center">
-  <a href="https://openreview.net/forum?id=ImpNFzIFC1"><img height="24" alt="Paper on OpenReview" src="https://img.shields.io/badge/Paper-OpenReview-436781?style=flat-square&amp;labelColor=283C45"></a>
+  <img height="24" alt="arXiv preprint coming soon" src="https://img.shields.io/badge/arXiv-Coming%20soon-B31B1B?style=flat-square&amp;labelColor=283C45">
   <a href="https://huggingface.co/yujl24/SAGE-4B-LoRA"><img height="24" alt="4B LoRA on Hugging Face" src="https://img.shields.io/badge/Model-4B%20LoRA-287668?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
   <a href="https://huggingface.co/yujl24/SAGE-9B-LoRA"><img height="24" alt="9B LoRA on Hugging Face" src="https://img.shields.io/badge/Model-9B%20LoRA-287668?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
   <a href="https://huggingface.co/datasets/yujl24/SAGE-SFT-8K"><img height="24" alt="SAGE-SFT-8K on Hugging Face" src="https://img.shields.io/badge/Data-SAGE--SFT--8K-94611F?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
@@ -93,7 +94,7 @@ Open `runs/blue-square/square/final_result.json` for the answer and verifier sco
 
 ## Paper results
 
-With the orchestrator fixed at 4B, increasing the subagent from 9B to 27B improved accuracy across all ten benchmark settings in the paper. The largest gain was on VisualProbe Easy, from **70.5% to 77.4%**. Tables 1 and 2 report mean accuracy over eight independent runs (AVG@8). [Paper](https://openreview.net/forum?id=ImpNFzIFC1)
+With the orchestrator fixed at 4B, increasing the subagent from 9B to 27B improved accuracy across all ten benchmark settings in the paper. The largest gain was on VisualProbe Easy, from **70.5% to 77.4%**. Tables 1 and 2 report mean accuracy over eight independent runs (AVG@8).
 
 <p align="center"><a href="assets/subagent-scaling.png"><img width="720" src="assets/subagent-scaling.png" alt="Accuracy gains in percentage points across ten benchmarks for a fixed 4B orchestrator. Gains range from 2.0 on V* Bench and ZoomBench to 6.9 on VisualProbe Easy. The full scores follow."></a></p>
 
@@ -177,12 +178,11 @@ python -m sage skills build-meta --output /tmp/sage-meta.md
 
 ```bibtex
 @inproceedings{wang2027sage,
-  title     = {Skill-routed Agentic Delegation for Tool-integrated Visual Reasoning},
+  title     = {Skill-Routed Agentic Delegation for Tool-Integrated Visual Reasoning},
   author    = {Wang, Yuji and Yu, Jilin and Wang, Xiaoyu and Zhu, Tianrui and
                Dong, Jiajun and Hu, Teng and Liu, Yi and Yu, Dianhai and Tang, Yansong},
   booktitle = {Forty-First AAAI Conference on Artificial Intelligence},
-  year      = {2027},
-  url       = {https://openreview.net/forum?id=ImpNFzIFC1}
+  year      = {2027}
 }
 ```
 
