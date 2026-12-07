@@ -1,0 +1,118 @@
+{
+  "version": "2.0.0",
+  "nodes": {
+    "object_locator": {
+      "name": "object_locator",
+      "description": "Find objects by visual description using grid scanning and progressive refinement",
+      "domain_tags": ["locate", "find", "search", "object", "position", "where", "region", "area"],
+      "tools": ["code_interpreter"],
+      "version": "1.0.0"
+    },
+    "region_crop_read": {
+      "name": "region_crop_read",
+      "description": "Progressive cropping with mandatory enlargement to read text or fine details",
+      "domain_tags": ["ocr", "text_reading", "crop", "zoom", "detail", "coordinate", "label", "sign", "number", "word", "letter"],
+      "tools": ["code_interpreter"],
+      "version": "2.0.0"
+    },
+    "spatial_reasoning": {
+      "name": "spatial_reasoning",
+      "description": "Determine spatial relationships by locating each object separately then comparing",
+      "domain_tags": ["spatial", "position", "left", "right", "above", "below", "near", "far", "depth", "direction", "between", "next", "side"],
+      "tools": ["code_interpreter"],
+      "version": "2.0.0"
+    },
+    "image_transform": {
+      "name": "image_transform",
+      "description": "Detect and reverse image transformations to restore original orientation",
+      "domain_tags": ["rotation", "flip", "mirror", "orientation", "transform", "recovery"],
+      "tools": ["code_interpreter"],
+      "version": "1.0.0"
+    },
+    "color_identification": {
+      "name": "color_identification",
+      "description": "Identify object color by cropping target and analyzing with HSV pixel statistics",
+      "domain_tags": ["color", "colour", "hue", "shade", "red", "blue", "green", "yellow", "white", "black", "pink", "orange", "purple", "brown"],
+      "tools": ["code_interpreter"],
+      "version": "1.0.0"
+    },
+    "object_counting": {
+      "name": "object_counting",
+      "description": "Count object instances using systematic grid scanning to avoid missing items",
+      "domain_tags": ["count", "counting", "number", "how_many", "total", "quantity"],
+      "tools": ["code_interpreter"],
+      "version": "1.0.0"
+    }
+  },
+  "edges": [
+    {
+      "source": "object_locator",
+      "target": "region_crop_read",
+      "type": "wf",
+      "weight": 0.9,
+      "description": "After locating an object, often need to crop and read its text"
+    },
+    {
+      "source": "object_locator",
+      "target": "spatial_reasoning",
+      "type": "wf",
+      "weight": 0.8,
+      "description": "Spatial reasoning requires locating each object first"
+    },
+    {
+      "source": "object_locator",
+      "target": "color_identification",
+      "type": "wf",
+      "weight": 0.7,
+      "description": "Color identification requires locating the target object first"
+    },
+    {
+      "source": "object_locator",
+      "target": "object_counting",
+      "type": "wf",
+      "weight": 0.6,
+      "description": "Counting may use grid scan from object_locator"
+    },
+    {
+      "source": "image_transform",
+      "target": "region_crop_read",
+      "type": "wf",
+      "weight": 0.8,
+      "description": "After restoring orientation, often need to crop and read content"
+    },
+    {
+      "source": "image_transform",
+      "target": "spatial_reasoning",
+      "type": "wf",
+      "weight": 0.4,
+      "description": "Spatial questions on transformed images require restoration first"
+    },
+    {
+      "source": "region_crop_read",
+      "target": "spatial_reasoning",
+      "type": "sem",
+      "weight": 0.3,
+      "description": "Reading coordinates or labels may feed into spatial analysis"
+    },
+    {
+      "source": "spatial_reasoning",
+      "target": "region_crop_read",
+      "type": "sem",
+      "weight": 0.2,
+      "description": "Spatial localization may require cropping to verify details"
+    },
+    {
+      "source": "color_identification",
+      "target": "object_counting",
+      "type": "sem",
+      "weight": 0.2,
+      "description": "Counting colored objects may need color verification"
+    }
+  ],
+  "edge_types": {
+    "dep": "dependency - target requires source to complete first",
+    "wf": "workflow - commonly used in sequence",
+    "sem": "semantic - related domain knowledge",
+    "alt": "alternative - can substitute for each other"
+  }
+}
