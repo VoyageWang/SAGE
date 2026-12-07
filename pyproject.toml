@@ -27,8 +27,8 @@ training = ["pandas>=2.3,<3", "pyarrow>=18"]
 
 [project.urls]
 Repository = "https://github.com/VoyageWang/SAGE"
-"4B adapter" = "https://huggingface.co/yujl24/SAGE-4B-LoRA"
-"9B adapter" = "https://huggingface.co/yujl24/SAGE-9B-LoRA"
+"SAGE-4B" = "https://huggingface.co/yujl24/SAGE-4B"
+"SAGE-9B" = "https://huggingface.co/yujl24/SAGE-9B"
 "Training data" = "https://huggingface.co/datasets/yujl24/SAGE-SFT-8K"
 
 [project.scripts]

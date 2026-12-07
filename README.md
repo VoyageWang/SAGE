@@ -11,8 +11,8 @@
 
 <p align="center">
   <img height="24" alt="arXiv preprint coming soon" src="https://img.shields.io/badge/arXiv-Coming%20soon-B31B1B?style=flat-square&amp;labelColor=283C45">
-  <a href="https://huggingface.co/yujl24/SAGE-4B-LoRA"><img height="24" alt="4B LoRA on Hugging Face" src="https://img.shields.io/badge/Model-4B%20LoRA-287668?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
-  <a href="https://huggingface.co/yujl24/SAGE-9B-LoRA"><img height="24" alt="9B LoRA on Hugging Face" src="https://img.shields.io/badge/Model-9B%20LoRA-287668?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
+  <a href="https://huggingface.co/yujl24/SAGE-4B"><img height="24" alt="SAGE-4B on Hugging Face" src="https://img.shields.io/badge/Model-SAGE--4B-287668?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
+  <a href="https://huggingface.co/yujl24/SAGE-9B"><img height="24" alt="SAGE-9B on Hugging Face" src="https://img.shields.io/badge/Model-SAGE--9B-287668?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
   <a href="https://huggingface.co/datasets/yujl24/SAGE-SFT-8K"><img height="24" alt="SAGE-SFT-8K on Hugging Face" src="https://img.shields.io/badge/Data-SAGE--SFT--8K-94611F?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
 </p>
 
@@ -33,18 +33,18 @@ SAGE answers visual questions by routing subtasks to a tool-using subagent. For 
 
 | Download | Contents | Terms |
 | --- | --- | --- |
-| [SAGE-4B-LoRA](https://huggingface.co/yujl24/SAGE-4B-LoRA) | Orchestrator adapter for `Qwen/Qwen3.5-4B` | Research use |
-| [SAGE-9B-LoRA](https://huggingface.co/yujl24/SAGE-9B-LoRA) | Orchestrator adapter for `Qwen/Qwen3.5-9B` | Research use |
+| [SAGE-4B](https://huggingface.co/yujl24/SAGE-4B) | Full BF16 orchestrator based on Qwen3.5-4B, with tokenizer and visual processor | Research use |
+| [SAGE-9B](https://huggingface.co/yujl24/SAGE-9B) | Full BF16 orchestrator based on Qwen3.5-9B, with tokenizer and visual processor | Research use |
 | [SAGE-SFT-8K](https://huggingface.co/datasets/yujl24/SAGE-SFT-8K) | 8,121 training trajectories with 16,473 input and tool-generated images | [Terms by source](https://huggingface.co/datasets/yujl24/SAGE-SFT-8K/blob/main/LICENSE.md) |
 
-Attach the adapter to its matching base model and serve it as the orchestrator. The subagent uses a frozen base model. Each model card lists the PEFT targets, SGLang serving configuration and weight checksum.
+Load either checkpoint directly in Transformers or serve it as the orchestrator. The subagent uses a separate, frozen Qwen3.5 model. Each model repository also includes the original training weights in its `adapter/` directory for PEFT or adapter serving. [4B adapter files](https://huggingface.co/yujl24/SAGE-4B/tree/main/adapter) · [9B adapter files](https://huggingface.co/yujl24/SAGE-9B/tree/main/adapter)
 
 <details>
 <summary><strong>Download the weights and inspect a training example</strong></summary>
 
 ```bash
 python -m pip install "huggingface_hub>=1" "datasets>=4" pillow
-hf download yujl24/SAGE-9B-LoRA --local-dir checkpoints/sage-9b
+hf download yujl24/SAGE-9B --local-dir checkpoints/sage-9b
 hf download yujl24/SAGE-SFT-8K --repo-type dataset --local-dir data/sage-sft-8k
 ```
 
@@ -79,13 +79,19 @@ The bundled example asks for the color of a square. The tests use fixed model re
 <details>
 <summary><strong>Run the blue-square example with served models</strong></summary>
 
-Start OpenAI-compatible chat-completions services for the orchestrator, subagent and verifier. In this example, port 8006 serves the 9B LoRA as `sage-9b` and the frozen base as `qwen3.5-9b`. Port 8004 serves Qwen3.5-27B in instruct mode. Use the model aliases and ports registered on your servers.
+With SGLang installed, start the full orchestrator on port 8006.
+
+```bash
+python -m sglang.launch_server --model-path yujl24/SAGE-9B --port 8006
+```
+
+On separate GPU allocations, serve the frozen subagent `Qwen/Qwen3.5-9B` on port 8007 and the verifier `Qwen/Qwen3.5-27B` in instruct mode on port 8004. The CLI connects the three OpenAI-compatible endpoints.
 
 ```bash
 REASONING_API_KEY=dummy python -m sage b2 --profile aaai27 \
-  --orchestrator-model sage-9b --orchestrator-endpoint http://localhost:8006/v1 \
-  --subagent-model qwen3.5-9b --subagent-endpoint http://localhost:8006/v1 \
-  --verifier-model qwen3.5-27b --verifier-endpoint http://localhost:8004/v1 \
+  --orchestrator-model yujl24/SAGE-9B --orchestrator-endpoint http://localhost:8006/v1 \
+  --subagent-model Qwen/Qwen3.5-9B --subagent-endpoint http://localhost:8007/v1 \
+  --verifier-model Qwen/Qwen3.5-27B --verifier-endpoint http://localhost:8004/v1 \
   --input-file examples/questions.jsonl --image-folder examples \
   --num-workers 1 --output-dir runs/blue-square
 ```
