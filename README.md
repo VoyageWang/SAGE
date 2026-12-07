@@ -1,4 +1,4 @@
-<h1 align="center">SAGE</h1>
+<h1 align="center"><a name="sage"></a>🧭 SAGE</h1>
 
 <p align="center">
   <strong>Skill-Routed Agentic Delegation for Tool-Integrated Visual Reasoning</strong><br>
@@ -17,7 +17,12 @@
   <a href="https://huggingface.co/datasets/yujl24/SAGE-SFT-8K"><img height="24" alt="SAGE-SFT-8K on Hugging Face" src="https://img.shields.io/badge/Data-SAGE--SFT--8K-94611F?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
 </p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#paper-results">Paper results</a> · <a href="#citation">Citation</a></p>
+<p align="center">
+  <a href="#how-delegation-works">🖼️&nbsp;Visual&nbsp;example</a> &nbsp;
+  <a href="#quick-start">🚀&nbsp;Quick&nbsp;start</a> &nbsp;
+  <a href="#paper-results">📊&nbsp;Results</a> &nbsp;
+  <a href="#citation">📝&nbsp;Citation</a>
+</p>
 
 SAGE answers visual questions by delegating inspection steps. An orchestrator chooses a skill, such as object counting or image rotation, and sends a subagent the instruction and relevant images. The subagent runs Python in its own context and returns a short report with an optional evidence image. The orchestrator uses that evidence to answer or choose its next subtask.
 
@@ -94,14 +99,7 @@ Open `runs/blue-square/square/final_result.json` for the answer and verifier sco
 
 ## Paper results
 
-With the orchestrator fixed at 4B, increasing the subagent from 9B to 27B improved accuracy across all ten benchmark settings in the paper. The largest gain was on VisualProbe Easy, from **70.5% to 77.4%**. Tables 1 and 2 report mean accuracy over eight independent runs (AVG@8).
-
-<p align="center"><a href="assets/subagent-scaling.png"><img width="720" src="assets/subagent-scaling.png" alt="Accuracy gains in percentage points across ten benchmarks for a fixed 4B orchestrator. Gains range from 2.0 on V* Bench and ZoomBench to 6.9 on VisualProbe Easy. The full scores follow."></a></p>
-
-<details>
-<summary><strong>Accuracy for all four orchestrator and subagent pairs</strong></summary>
-
-Column headers give orchestrator size / subagent size. Each score is AVG@8 accuracy in percent.
+Tables 1 and 2 report SAGE accuracy across ten benchmark settings. Each column pairs a trained orchestrator with a frozen subagent (orchestrator size / subagent size). Scores are percentages averaged over eight independent runs (AVG@8).
 
 | Benchmark | 4B / 9B | 4B / 27B | 9B / 9B | 9B / 27B |
 | --- | ---: | ---: | ---: | ---: |
@@ -115,8 +113,6 @@ Column headers give orchestrator size / subagent size. Each score is AVG@8 accur
 | MVToolBench | 52.9 | 57.3 | 53.5 | 58.3 |
 | ChartQAPro | 59.8 | 62.2 | 60.7 | 63.3 |
 | TIR-Bench | 33.9 | 39.5 | 35.3 | 39.9 |
-
-</details>
 
 ## How delegation works
 
