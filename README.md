@@ -10,13 +10,14 @@
 </p>
 
 <p align="center">
-  <img height="24" alt="arXiv preprint coming soon" src="https://img.shields.io/badge/arXiv-Coming%20soon-B31B1B?style=flat-square&amp;labelColor=283C45">
+  <a href="https://arxiv.org/abs/2612.11154"><img height="24" alt="Read the SAGE paper on arXiv" src="https://img.shields.io/badge/arXiv-2612.11154-B31B1B?style=flat-square&amp;labelColor=283C45"></a>
   <a href="https://huggingface.co/yujl24/SAGE-4B"><img height="24" alt="SAGE-4B on Hugging Face" src="https://img.shields.io/badge/Model-SAGE--4B-287668?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
   <a href="https://huggingface.co/yujl24/SAGE-9B"><img height="24" alt="SAGE-9B on Hugging Face" src="https://img.shields.io/badge/Model-SAGE--9B-287668?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
   <a href="https://huggingface.co/datasets/yujl24/SAGE-SFT-8K"><img height="24" alt="SAGE-SFT-8K on Hugging Face" src="https://img.shields.io/badge/Data-SAGE--SFT--8K-94611F?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD166&amp;labelColor=283C45"></a>
 </p>
 
 <p align="center">
+  <a href="#news">📰&nbsp;News</a> &nbsp;
   <a href="#how-delegation-works">🖼️&nbsp;Visual&nbsp;example</a> &nbsp;
   <a href="#quick-start">🚀&nbsp;Quick&nbsp;start</a> &nbsp;
   <a href="#paper-results">📊&nbsp;Results</a> &nbsp;
@@ -26,6 +27,12 @@
 SAGE pairs a 4B or 9B orchestrator with a tool-using subagent for visual reasoning. The orchestrator can answer directly or delegate an inspection with the relevant images and a skill, such as reading small text. The subagent runs Python in its own context and returns evidence that the orchestrator can use to answer or plan its next inspection.
 
 [![SAGE learns visual skills from agent trajectories, routes them to subagents, and trains its orchestrator on selected teacher trajectories.](assets/sage-pipeline.png)](assets/sage-pipeline.png)
+
+## <a name="news"></a>📰 News
+
+- **[2026/12/08]** The SAGE paper is now available on [arXiv](https://arxiv.org/abs/2612.11154).
+- **[2026/12/07]** We released the inference code, the SAGE-4B and SAGE-9B checkpoints, and the SAGE-SFT-8K training set. [Quick start](#quick-start) · [Models and data](#models-and-training-data)
+- **[2026/11/30]** SAGE was accepted to the [AAAI-27 Main Technical Track](https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/).
 
 ## <a name="models-and-training-data"></a>📦 Models and training data
 
