@@ -109,6 +109,12 @@ Open `runs/blue-square/square/final_result.json` for the answer and verifier sco
 
 ## <a name="paper-results"></a>📊 Benchmark results
 
+<p>
+  <a href="https://paperswithcode.co/api/v1/papers/2612.11154/leaderboard-badge-link?eval=52544"><img alt="SAGE-4B on the V*Bench leaderboard" src="https://paperswithcode.co/api/v1/papers/2612.11154/leaderboard-badge.svg?eval=52544&amp;live=1"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2612.11154/leaderboard-badge-link?eval=52545"><img alt="SAGE-9B on the HR-Bench 4K leaderboard" src="https://paperswithcode.co/api/v1/papers/2612.11154/leaderboard-badge.svg?eval=52545&amp;live=1"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2612.11154/leaderboard-badge-link?eval=52546"><img alt="SAGE-9B on the HR-Bench 8K leaderboard" src="https://paperswithcode.co/api/v1/papers/2612.11154/leaderboard-badge.svg?eval=52546&amp;live=1"></a>
+</p>
+
 Scores are mean accuracy (%) over eight independent runs (AVG@8). Column labels give the orchestrator size first and the frozen subagent size second.
 
 | Benchmark | 4B / 9B | 4B / 27B | 9B / 9B | 9B / 27B |
