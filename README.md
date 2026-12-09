@@ -30,7 +30,7 @@ SAGE pairs a 4B or 9B orchestrator with a tool-using subagent for visual reasoni
 
 ## <a name="news"></a>📰 News
 
-- **[2026/12/08]** The SAGE paper is now available on [arXiv](https://arxiv.org/abs/2612.11154).
+- **[2026/12/08]** The SAGE paper is now available on [arXiv](https://arxiv.org/abs/2612.11154) and [Hugging Face Papers](https://huggingface.co/papers/2612.11154).
 - **[2026/12/07]** We released the inference code, the SAGE-4B and SAGE-9B checkpoints, and the SAGE-SFT-8K training set. [Quick start](#quick-start) · [Models and data](#models-and-training-data)
 - **[2026/11/30]** SAGE was accepted to the [AAAI-27 Main Technical Track](https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/).
 
